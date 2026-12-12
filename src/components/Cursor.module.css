@@ -1,0 +1,17 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  padding: 5px 9px;
+  background: rgb(12 10 9 / 88%);
+  border: 1px solid var(--amber-line);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+}

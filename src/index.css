@@ -1,0 +1,11 @@
+@import './styles/tokens.css';
+@import './styles/base.css';
+
+html,
+body {
+  margin: 0;
+}
+
+#root {
+  isolation: isolate;
+}

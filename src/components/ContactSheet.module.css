@@ -1,0 +1,91 @@
+.sheet {
+  padding: var(--s-8) var(--page-margin);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 40ch;
+  margin-bottom: var(--s-5);
+}
+
+.label {
+  color: var(--amber);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 350;
+  font-variation-settings: 'SOFT' 50;
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.stage {
+  position: relative;
+  height: clamp(320px, 46vw, 560px);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(237 228 214 / 4%), transparent 62%),
+    var(--surface);
+  overflow: hidden;
+}
+
+.stage[data-interactive='true'] {
+  cursor: grab;
+}
+
+.stage[data-interactive='true']:active {
+  cursor: grabbing;
+}
+
+.static {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  height: 100%;
+  list-style: none;
+  padding: 0;
+  background: var(--line);
+}
+
+.staticItem {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.staticItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+}
+
+.staticCaption {
+  position: absolute;
+  left: var(--s-3);
+  bottom: var(--s-3);
+  padding: 2px var(--s-2);
+  background: rgb(12 10 9 / 74%);
+  color: var(--bone);
+}
+
+@media (min-width: 700px) {
+  .static {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .stage {
+    height: clamp(380px, 40vw, 520px);
+  }
+}

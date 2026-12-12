@@ -1,0 +1,218 @@
+.gallery {
+  padding: var(--s-7) var(--page-margin) var(--s-8);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 350;
+  font-variation-settings: 'SOFT' 40;
+}
+
+.count {
+  padding-bottom: 0.35rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.filter {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  transition:
+    color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    background-color var(--dur-1) var(--ease-out);
+}
+
+.filter:hover {
+  color: var(--bone);
+  border-color: var(--line-strong);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.list {
+  display: grid;
+  gap: var(--s-7);
+  margin-top: var(--s-7);
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.chapterHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--amber-line);
+}
+
+.index {
+  color: var(--amber);
+  font-size: 0.75rem;
+}
+
+.principle {
+  color: var(--bone);
+}
+
+.principleOpen {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.principleOpen:hover,
+.principleOpen:focus-visible {
+  color: var(--amber);
+}
+
+.open {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.photo {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.open:hover .photo,
+.open:focus-visible .photo {
+  transform: scale(1.012);
+}
+
+.open:hover .photo img,
+.open:focus-visible .photo img {
+  transform: scale(1.03);
+}
+
+.cue {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: rgb(12 10 9 / 82%);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.open:hover .cue,
+.open:focus-visible .cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caption {
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--measure);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 380;
+  font-variation-settings: 'SOFT' 50;
+  letter-spacing: -0.015em;
+}
+
+.description {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.62;
+}
+
+.exif {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  list-style: none;
+  padding: var(--s-3) 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.exifItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.exifItem:not(:last-child)::after {
+  content: '·';
+  color: var(--line-strong);
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-8);
+  }
+
+  .chapter {
+    grid-column: var(--column);
+    margin-top: var(--offset);
+  }
+
+  .caption {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .open:hover .photo img,
+  .open:focus-visible .photo img {
+    transform: none;
+  }
+}

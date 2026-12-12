@@ -1,0 +1,35 @@
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--s-6) var(--page-margin);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+}
+
+.mark {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+}
+
+.colophon,
+.build {
+  color: var(--muted);
+}
+
+.top {
+  color: var(--bone);
+  border-bottom: 1px solid var(--amber-line);
+  padding-bottom: 2px;
+}
+
+.top:hover {
+  border-color: var(--amber);
+}
